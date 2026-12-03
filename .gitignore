@@ -1,0 +1,65 @@
+# Dependencies & Virtual Environments
+node_modules/
+.venv/
+venv/
+env/
+ENV/
+
+# Build outputs
+dist/
+dist-ssr/
+
+# Environment variables & Secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*secret*
+!*secret*.py
+!backend/tests/*.py
+credentials*.json
+service-account*.json
+
+# Python bytecode & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database files, SQLite WAL artifacts, uploads & backups (runtime user data)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+backend/data/*
+backend/uploads/*
+backend/backups/*
+!backend/data/.gitkeep
+!backend/uploads/.gitkeep
+!backend/backups/.gitkeep
+
+# Logs & OS / Editor files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.local
+.vite-source-tags.js
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
