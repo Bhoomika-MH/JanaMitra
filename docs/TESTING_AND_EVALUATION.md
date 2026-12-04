@@ -1,4 +1,4 @@
-# CivicSense AI — Testing, Security Audit & AI Evaluation Report
+# Janamitra — Testing, Security Audit & AI Evaluation Report
 
 All results below were directly executed against the repository codebase on **2026-12-03**. Zero metrics are estimated or fabricated.
 

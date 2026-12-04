@@ -34,7 +34,7 @@ _load_env_file()
 
 
 class Settings:
-    APP_NAME: str = "CivicSense AI"
+    APP_NAME: str = "Janamitra"
     APP_VERSION: str = "3.0.0"
     ENV: str = os.getenv("CIVICSENSE_ENV", "development")
 

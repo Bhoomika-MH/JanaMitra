@@ -343,10 +343,10 @@ class Database:
                 "garbage,waste,sanitation,blackspot,swm",
             ),
             (
-                "CivicSense AI Governance & Human-in-the-Loop Policy",
+                "Janamitra AI Governance & Human-in-the-Loop Policy",
                 "AI Governance",
                 "AI matching scores (M), priority scores (0-100), and before/after resolution verifications are advisory only. Uncertain matches (0.48 <= M < 0.68) and uncertain resolution evidence MUST be reviewed by an authorised officer or supervisor. Officers overriding AI recommendations must log a written justification.",
-                "CivicSense AI Ethics & Audit Standard v1.2",
+                "Janamitra AI Ethics & Audit Standard v1.2",
                 "ai,governance,override,audit,verification,merge",
             ),
         ]
@@ -613,14 +613,14 @@ class Database:
             comp_ids.append(c_id)
             self.insert(
                 """INSERT INTO status_history (complaint_id, incident_id, from_status, to_status, actor_name, actor_role, note, is_public, event_type, department_name, created_at)
-                   VALUES (?, ?, '', ?, ?, 'citizen', 'Complaint registered via CivicSense Portal', 1, 'complaint_received', '', ?)""",
+                   VALUES (?, ?, '', ?, ?, 'citizen', 'Complaint registered via Janamitra Portal', 1, 'complaint_received', '', ?)""",
                 (c_id, iid, "Submitted", cname, created),
             )
             dname = dept_names.get(int(did), "") if did else ""
             ai_ts = _iso_days_ago(days_ago, 0)
             self.insert(
                 """INSERT INTO status_history (complaint_id, incident_id, from_status, to_status, actor_name, actor_role, note, is_public, event_type, department_name, created_at)
-                   VALUES (?, ?, 'Submitted', 'AI Processed', 'CivicSense AI Engine', 'system', ?, 1, 'ai_processed', ?, ?)""",
+                   VALUES (?, ?, 'Submitted', 'AI Processed', 'Janamitra AI Engine', 'system', ?, 1, 'ai_processed', ?, ?)""",
                 (c_id, iid, f"AI classified as {cat} ({sev}) and routed to {dname}", dname, ai_ts),
             )
             tid = f"CS-2026-{c_id:06d}"
@@ -703,7 +703,7 @@ class Database:
         )
         self.insert(
             """INSERT INTO ai_decision_logs (model, decision_type, input_summary, output_summary, explanation, confidence, complaint_id, incident_id)
-               VALUES ('CivicSense Multimodal & Collective Engine v3', 'Incident Consolidation',
+               VALUES ('Janamitra Multimodal & Collective Engine v3', 'Incident Consolidation',
                '3 multilingual drainage reports near Sony World Signal (en, kn, hi)',
                'Consolidated into Incident #1 (M=0.87-0.91), Priority 88/100 (Critical)',
                ?, 0.90, ?, ?)""",

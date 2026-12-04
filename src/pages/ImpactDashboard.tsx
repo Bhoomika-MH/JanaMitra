@@ -295,7 +295,7 @@ export default function ImpactDashboard({ user }: { user: AuthUser }) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `civicsense_impact_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.download = `janamitra_impact_${new Date().toISOString().slice(0, 10)}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     } catch (e) {

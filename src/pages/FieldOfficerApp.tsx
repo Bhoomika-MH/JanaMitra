@@ -344,7 +344,7 @@ export default function FieldOfficerApp({ user }: { user: AuthUser }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b cs-border pb-4">
         <div>
           <span className="text-[10px] font-black uppercase tracking-widest cs-accent">
-            Field Officer Mobile App
+            Janamitra Field Officer App
           </span>
           <h2 className="text-xl font-black cs-text">{user.name}</h2>
           <p className="text-xs cs-text-subtle">

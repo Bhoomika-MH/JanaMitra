@@ -589,19 +589,19 @@ def create_complaint(body: ComplaintCreate, user: dict = Depends(get_current_use
     )
     db.insert(
         """INSERT INTO status_history (complaint_id, incident_id, from_status, to_status, changed_by, actor_name, actor_role, note, is_public, event_type, department_name)
-           VALUES (?, ?, 'Submitted', 'AI Processed', NULL, 'CivicSense AI Engine', 'system', ?, 1, 'ai_processed', ?)""",
+           VALUES (?, ?, 'Submitted', 'AI Processed', NULL, 'Janamitra AI Engine', 'system', ?, 1, 'ai_processed', ?)""",
         (cid, incident_id, f"AI detected {lang['name']} • Classified as {category} ({severity}) • Priority {pr['score']}/100", dept_name),
     )
     if is_auto_merged and incident_id:
         db.insert(
             """INSERT INTO status_history (complaint_id, incident_id, from_status, to_status, changed_by, actor_name, actor_role, note, is_public, event_type, department_name)
-               VALUES (?, ?, 'AI Processed', 'AI Processed', NULL, 'CivicSense AI Engine', 'system', ?, 1, 'incident_consolidated', ?)""",
+               VALUES (?, ?, 'AI Processed', 'AI Processed', NULL, 'Janamitra AI Engine', 'system', ?, 1, 'incident_consolidated', ?)""",
             (cid, incident_id, f"Linked to consolidated Incident #{incident_id} (match score {best_breakdown['M'] if best_breakdown else 'manual'})", dept_name),
         )
     if dept_id:
         db.insert(
             """INSERT INTO status_history (complaint_id, incident_id, from_status, to_status, changed_by, actor_name, actor_role, note, is_public, event_type, department_name)
-               VALUES (?, ?, 'AI Processed', 'Department Assigned', NULL, 'CivicSense Routing Engine', 'system', ?, 1, 'dept_assigned', ?)""",
+               VALUES (?, ?, 'AI Processed', 'Department Assigned', NULL, 'Janamitra Routing Engine', 'system', ?, 1, 'dept_assigned', ?)""",
             (cid, incident_id, f"Recommended & routed to {dept_name}", dept_name),
         )
 
@@ -671,7 +671,7 @@ def create_complaint(body: ComplaintCreate, user: dict = Depends(get_current_use
     # AI Decision & Audit Logs + Citizen Notification
     db.insert(
         """INSERT INTO ai_decision_logs (model, decision_type, input_summary, output_summary, explanation, confidence, complaint_id, incident_id)
-           VALUES ('CivicSense Multimodal & Collective Engine v3', ?, ?, ?, ?, ?, ?, ?)""",
+           VALUES ('Janamitra Multimodal & Collective Engine v3', ?, ?, ?, ?, ?, ?, ?)""",
         (
             "Incident Consolidation" if is_auto_merged else ("Human Review Flagged" if needs_review else "Classification & Routing"),
             f"[{lang['name']}] {title[:120]}",

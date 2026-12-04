@@ -1,4 +1,4 @@
--- CivicSense AI — Migration 002: Real-Time Citizen Complaint Tracking System
+-- Janamitra — Migration 002: Real-Time Citizen Complaint Tracking System
 -- Adds unique tracking IDs, public vs private progress history, incident status history,
 -- expected resolution dates, progress photos, and notification deduplication keys.
 

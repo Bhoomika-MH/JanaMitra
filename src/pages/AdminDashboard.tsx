@@ -245,7 +245,7 @@ export default function AdminDashboard() {
         <aside className="cs-sidebar border-b lg:border-b-0 lg:border-r cs-border p-4 space-y-4">
           <div className="px-2">
             <p className="text-[10px] font-bold tracking-widest cs-accent uppercase">
-              System Governance
+              Janamitra Governance
             </p>
             <h2 className="font-black text-base cs-text mt-0.5">Admin Console</h2>
             <p className="text-[11px] cs-text-subtle">RBAC • AI Weights • Audit</p>

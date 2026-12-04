@@ -275,7 +275,7 @@ def answer_copilot_query(
         resolved_cnt = sum(1 for c in period_c if c["status"] == "Resolved")
         crit_cnt = sum(1 for c in period_c if c["priority_level"] == "Critical")
         label = "Monthly" if is_monthly else "Weekly"
-        answer_lines.append(f"CivicSense {label} Operations Report (Last {days_window} Days • {jurisdiction_label}):")
+        answer_lines.append(f"Janamitra {label} Operations Report (Last {days_window} Days • {jurisdiction_label}):")
         answer_lines.append(f"• Complaints filed: {len(period_c)} (Critical: {crit_cnt}, Resolved: {resolved_cnt}, Active Incidents: {len(incidents)})")
         answer_lines.append("• Top categories: " + (", ".join(f"{k} ({v})" for k, v in by_cat.most_common(4)) or "None"))
         answer_lines.append("\n[Advisory report draft — requires authorised officer approval before official circulation]")

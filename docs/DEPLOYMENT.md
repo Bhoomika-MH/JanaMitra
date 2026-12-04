@@ -1,4 +1,4 @@
-# CivicSense AI — Production Deployment Guide
+# Janamitra — Production Deployment Guide
 
 ## 1. Environment Variables
 Copy `.env.example` to `.env` before deployment:

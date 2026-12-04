@@ -1,4 +1,4 @@
-"""CivicSense AI FastAPI application entrypoint."""
+"""Janamitra FastAPI application entrypoint."""
 from __future__ import annotations
 
 import asyncio
@@ -43,7 +43,7 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
-    description="AI-Powered Civic Operations & Collective Complaint Intelligence Platform",
+    description="Janamitra — Your Voice. Our Responsibility. A Smarter City. AI-Powered Civic Operations & Collective Complaint Intelligence Platform",
     lifespan=lifespan,
 )
 

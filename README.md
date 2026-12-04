@@ -1,6 +1,8 @@
-# CivicSense AI — Civic Grievance Intelligence & Operations Platform
+# Janamitra — Civic Grievance Intelligence & Operations Platform
 
-CivicSense AI is a full-stack, multilingual civic intelligence platform connecting **Citizens**, **Field Officers**, **Municipal Authorities / Supervisors**, and **Administrators** on a unified database with real-time tracking, AI complaint consolidation, SLA enforcement, mobile-first field execution, and human-in-the-loop resolution verification.
+> **"Your Voice. Our Responsibility. A Smarter City."**
+
+Janamitra is a digital friend of citizens—a full-stack, multilingual civic intelligence platform connecting **Citizens**, **Field Officers**, **Municipal Authorities / Supervisors**, and **Administrators** on a unified database with real-time tracking, AI complaint consolidation, SLA enforcement, mobile-first field execution, Impact & What-If Simulations, and human-in-the-loop resolution verification.
 
 ## Key Modules
 

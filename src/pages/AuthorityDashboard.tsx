@@ -602,7 +602,7 @@ export default function AuthorityDashboard({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'civicsense_report.csv';
+    a.download = 'janamitra_report.csv';
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -673,7 +673,7 @@ export default function AuthorityDashboard({
           <div className="space-y-4">
             <div className="px-2">
               <p className="text-[10px] font-bold tracking-widest cs-accent uppercase">
-                Command Centre
+                Janamitra Command Centre
               </p>
               <h2 className="font-black text-base cs-text mt-0.5">{user.ward}</h2>
               <p className="text-[11px] cs-text-subtle capitalize">

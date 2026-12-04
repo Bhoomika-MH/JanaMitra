@@ -25,6 +25,7 @@ import AuthorityDashboard from './pages/AuthorityDashboard';
 import AdminDashboard from './pages/AdminDashboard';
 import FieldOfficerApp from './pages/FieldOfficerApp';
 import ThemeToggle from './components/ThemeToggle';
+import JanamitraLogo from './components/JanamitraLogo';
 import {
   apiFetch,
   apiUrl,
@@ -233,17 +234,7 @@ export default function App() {
             onClick={() => setView('home')}
             className="flex items-center gap-2.5 text-left rounded-xl focus-visible:outline-2"
           >
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#2563EB] to-[#06B6D4] flex items-center justify-center font-black text-white text-lg shadow-md">
-              CS
-            </div>
-            <div>
-              <p className="font-black leading-none tracking-tight cs-text">
-                CivicSense <span className="cs-accent">AI</span>
-              </p>
-              <p className="text-[10px] cs-text-subtle font-semibold tracking-widest">
-                CIVIC INTELLIGENCE PLATFORM • BENGALURU
-              </p>
-            </div>
+            <JanamitraLogo size={40} subtitle="YOUR VOICE. OUR RESPONSIBILITY." />
           </button>
 
           <nav
@@ -318,14 +309,20 @@ export default function App() {
           onClick={() => setShowAuthModal(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="Sign in to CivicSense AI"
+          aria-label="Sign in to Janamitra"
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="cs-card border rounded-3xl p-6 w-full max-w-md space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
-              <h3 className="font-black text-xl cs-text">CivicSense AI Sign In</h3>
+              <div className="flex items-center gap-2.5">
+                <JanamitraLogo size={32} showWordmark={false} />
+                <div>
+                  <h3 className="font-black text-lg cs-text leading-tight">Janamitra Sign In</h3>
+                  <p className="text-[11px] cs-text-subtle">Your Voice. Our Responsibility. A Smarter City.</p>
+                </div>
+              </div>
               <button
                 onClick={() => setShowAuthModal(false)}
                 aria-label="Close sign in"
@@ -466,7 +463,7 @@ export default function App() {
               <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/25" />
               <div className="relative p-6 md:p-10 max-w-3xl text-white">
                 <span className="inline-flex items-center gap-1.5 bg-[#06B6D4] text-slate-950 text-[11px] font-black px-3 py-1 rounded-full tracking-wide">
-                  <Sparkles className="w-3.5 h-3.5" /> CIVICSENSE AI • MULTILINGUAL CIVIC OPERATIONS
+                  <Sparkles className="w-3.5 h-3.5" /> JANAMITRA • YOUR VOICE. OUR RESPONSIBILITY. A SMARTER CITY.
                 </span>
                 <h1 className="font-display text-3xl sm:text-5xl font-black leading-[1.02] mt-4">
                   One report can be noise.
@@ -474,9 +471,8 @@ export default function App() {
                   <span className="text-[#38BDF8]">Collective intelligence drives action.</span>
                 </h1>
                 <p className="text-slate-200 mt-4 text-sm sm:text-base leading-relaxed">
-                  Citizens report potholes, flooding, garbage, and outages by voice, photo, and GPS in 5 languages.
-                  CivicSense AI consolidates duplicate reports into single incidents, enforces SLA deadlines with automatic
-                  escalations, empowers field officers offline, and verifies repairs with human oversight.
+                  Janamitra acts as a digital friend to every citizen—transforming public grievances reported via voice,
+                  photo, and GPS across 5 languages into consolidated incidents, SLA-enforced dispatches, and verified urban fixes.
                 </p>
                 <div className="flex flex-wrap gap-3 mt-6">
                   <button
@@ -531,10 +527,10 @@ export default function App() {
               </div>
             </section>
 
-            {/* How CivicSense AI Works */}
+            {/* How Janamitra Works */}
             <section className="space-y-4">
               <div>
-                <h2 className="font-display text-2xl font-black cs-text">How CivicSense AI Works</h2>
+                <h2 className="font-display text-2xl font-black cs-text">How Janamitra Works</h2>
                 <p className="text-sm cs-text-muted">
                   End-to-end transparent workflow from citizen submission to verified infrastructure repair.
                 </p>
@@ -676,8 +672,8 @@ export default function App() {
               <div className="flex gap-2.5 items-center text-xs cs-text-muted">
                 <Globe className="w-5 h-5 text-[#2563EB] shrink-0" />
                 <span>
-                  <b className="cs-text">Prototype Notice:</b> CivicSense AI is a civic intelligence demonstration platform.
-                  Seeded ward records and demo accounts are synthetic; AI scores are advisory and require human verification.
+                  <b className="cs-text">About Janamitra:</b> Janamitra (&ldquo;Your Voice. Our Responsibility. A Smarter City.&rdquo;)
+                  connects citizens and municipal authorities through transparent grievance intelligence. Seeded ward records and demo accounts are synthetic; AI scores are advisory and require human verification.
                 </span>
               </div>
               <div className="flex flex-wrap gap-4 text-xs cs-text-muted">
@@ -702,8 +698,9 @@ export default function App() {
 
       <footer className="border-t cs-border py-6 mt-auto cs-surface-subtle">
         <div className="max-w-7xl mx-auto px-4 flex flex-wrap justify-between gap-2 text-xs cs-text-subtle">
-          <span>
-            © 2026 CivicSense AI — Civic Operations &amp; Intelligence Platform (Prototype).
+          <span className="inline-flex items-center gap-2">
+            <JanamitraLogo size={20} showWordmark={false} />
+            © 2026 Janamitra — Your Voice. Our Responsibility. A Smarter City.
           </span>
           <span className="inline-flex items-center gap-2">
             <Gauge className="w-3.5 h-3.5" />

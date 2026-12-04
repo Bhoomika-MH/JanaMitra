@@ -1,4 +1,6 @@
-# CivicSense AI Architecture
+# Janamitra Architecture
+
+> **"Your Voice. Our Responsibility. A Smarter City."**
 
 ## High-Level System Architecture
 

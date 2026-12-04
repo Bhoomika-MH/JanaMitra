@@ -1,4 +1,4 @@
--- CivicSense AI — Migration 003: SLA Management, Automatic Escalation, and Field Officer Mobile Inspections
+-- Janamitra — Migration 003: SLA Management, Automatic Escalation, and Field Officer Mobile Inspections
 
 CREATE TABLE IF NOT EXISTS sla_policies (
     id SERIAL PRIMARY KEY,

@@ -1,4 +1,4 @@
-# CivicSense AI — API Documentation
+# Janamitra — API Documentation
 
 All authenticated endpoints require `Authorization: Bearer <jwt_token>`. Error responses return structured JSON: `{"error": "...", "status_code": 4xx, "path": "/api/..."}`.
 

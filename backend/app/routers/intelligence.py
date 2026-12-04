@@ -378,7 +378,7 @@ def export_complaints_csv(
     return StreamingResponse(
         iter([buf.getvalue()]),
         media_type="text/csv",
-        headers={"Content-Disposition": "attachment; filename=civicsense_impact_report.csv"},
+        headers={"Content-Disposition": "attachment; filename=janamitra_impact_report.csv"},
     )
 
 

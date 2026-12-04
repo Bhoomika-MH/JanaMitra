@@ -171,7 +171,7 @@ def _role_display(role: str, dept_name: str) -> str:
     if role == "citizen":
         return "Reporting Citizen"
     if role == "system":
-        return "CivicSense AI Engine"
+        return "Janamitra AI Engine"
     if role == "supervisor":
         return f"Supervisor{f' — {dept_name}' if dept_name else ''}"
     if role == "admin":

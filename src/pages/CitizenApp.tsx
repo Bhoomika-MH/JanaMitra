@@ -442,7 +442,7 @@ export default function CitizenApp({ user }: { user: AuthUser }) {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b cs-border pb-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 px-2.5 py-1 rounded-full">
-            <ShieldCheck className="w-3.5 h-3.5" /> Citizen Portal • Private & Multilingual
+            <ShieldCheck className="w-3.5 h-3.5" /> Janamitra Citizen Portal • Private & Multilingual
           </span>
           <h2 className="text-xl sm:text-2xl font-black cs-text mt-1">
             Namaste, {user.name}

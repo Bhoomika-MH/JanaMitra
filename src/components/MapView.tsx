@@ -234,7 +234,7 @@ export default function MapView({
             );
             const color = priorityColor(topItem.priority_level);
             const icon = L.divIcon({
-              className: 'civicsense-cluster-icon',
+              className: 'janamitra-cluster-icon',
               html: `<div style="background:${color};color:#fff;border:2px solid #fff;border-radius:9999px;width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;box-shadow:0 4px 12px rgba(0,0,0,0.35);">${bucket.length}</div>`,
               iconSize: [34, 34],
               iconAnchor: [17, 17],

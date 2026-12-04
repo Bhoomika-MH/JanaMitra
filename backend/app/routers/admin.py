@@ -429,7 +429,7 @@ def create_backup(user: dict = Depends(require_roles("admin"))):
     }
     raw = json.dumps(snapshot, indent=2).encode("utf-8")
     sha = hashlib.sha256(raw).hexdigest()
-    fname = f"civicsense_backup_{ts}.json"
+    fname = f"janamitra_backup_{ts}.json"
     (BACKUP_DIR / fname).write_bytes(raw)
     db.insert(
         "INSERT INTO audit_logs (actor_id, actor, actor_role, action, entity, details) VALUES (?, ?, ?, 'Database Backup Created', 'System', ?)",

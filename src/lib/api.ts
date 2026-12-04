@@ -1,5 +1,5 @@
 /**
- * Typed CivicSense AI API client with JWT auth management and structured error handling.
+ * Typed Janamitra API client with JWT auth management and structured error handling.
  */
 
 export type UserRole = 'citizen' | 'officer' | 'supervisor' | 'admin';

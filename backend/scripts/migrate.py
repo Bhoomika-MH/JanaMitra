@@ -18,7 +18,7 @@ MIGRATION_FILES = (
 
 
 def main() -> int:
-    print(f"CivicSense Migration Runner (engine={'postgres' if db.use_postgres else 'sqlite'})")
+    print(f"Janamitra Migration Runner (engine={'postgres' if db.use_postgres else 'sqlite'})")
     if db.use_postgres:
         with db.connection() as conn:
             with conn.cursor() as cur:

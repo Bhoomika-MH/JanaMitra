@@ -1,4 +1,4 @@
--- CivicSense AI — PostgreSQL + PostGIS + pgvector Migration (001)
+-- Janamitra — PostgreSQL + PostGIS + pgvector Migration (001)
 -- Preserves full relational integrity, geospatial indexes, and vector similarity search.
 
 CREATE EXTENSION IF NOT EXISTS postgis;
