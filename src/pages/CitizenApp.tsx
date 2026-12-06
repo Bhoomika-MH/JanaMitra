@@ -27,6 +27,7 @@ import {
 import MapView from '../components/MapView';
 import ComplaintTrackingView from '../components/ComplaintTrackingView';
 import ThemeToggle from '../components/ThemeToggle';
+import { SkeletonCard } from '../components/MotionPrimitives';
 import {
   apiFetch,
   AuthUser,
@@ -428,8 +429,14 @@ export default function CitizenApp({ user }: { user: AuthUser }) {
 
   if (loading) {
     return (
-      <div className="cs-surface-subtle cs-text rounded-3xl p-10 text-center border cs-border">
-        <p className="font-semibold cs-text-muted">Loading your Citizen Portal…</p>
+      <div className="cs-surface-subtle cs-text rounded-[28px] p-6 border cs-border space-y-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+        </div>
+        <SkeletonCard lines={4} />
       </div>
     );
   }
@@ -444,7 +451,7 @@ export default function CitizenApp({ user }: { user: AuthUser }) {
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-500/15 border border-blue-200 dark:border-blue-500/30 px-2.5 py-1 rounded-full">
             <ShieldCheck className="w-3.5 h-3.5" /> Janamitra Citizen Portal • Private & Multilingual
           </span>
-          <h2 className="text-xl sm:text-2xl font-black cs-text mt-1">
+          <h2 className="font-display text-xl sm:text-2xl font-extrabold cs-text mt-1">
             Namaste, {user.name}
           </h2>
           <p className="text-xs cs-text-subtle">

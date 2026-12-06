@@ -126,8 +126,7 @@ def demo_accounts():
     return {
         "enabled": True,
         "env": settings.ENV,
-        "note": "Synthetic demo accounts seeded for development/hackathon evaluation only.",
-        "default_password": "password123",
+        "note": "Synthetic non-production role directory enabled for local development testing.",
         "accounts": [
             {"label": "Citizen (Koramangala)", "email": "demo@civicsense.in", "role": "citizen", "ward": "Ward 151 — Koramangala"},
             {"label": "Citizen 2 (Hindi/EN)", "email": "priya@civicsense.in", "role": "citizen", "ward": "Ward 151 — Koramangala"},

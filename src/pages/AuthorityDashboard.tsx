@@ -41,6 +41,7 @@ import {
 } from 'recharts';
 import MapView, { HotspotItem, MapMarkerItem } from '../components/MapView';
 import ImpactDashboard from './ImpactDashboard';
+import { SkeletonCard } from '../components/MotionPrimitives';
 import {
   apiFetch,
   apiUrl,
@@ -659,8 +660,14 @@ export default function AuthorityDashboard({
 
   if (!stats) {
     return (
-      <div className="cs-surface-muted rounded-3xl p-12 text-center cs-text-subtle border cs-border">
-        Loading Authority Command Centre…
+      <div className="cs-surface-muted rounded-[28px] p-6 border cs-border space-y-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+        </div>
+        <SkeletonCard lines={5} />
       </div>
     );
   }
@@ -675,7 +682,7 @@ export default function AuthorityDashboard({
               <p className="text-[10px] font-bold tracking-widest cs-accent uppercase">
                 Janamitra Command Centre
               </p>
-              <h2 className="font-black text-base cs-text mt-0.5">{user.ward}</h2>
+              <h2 className="font-display font-extrabold text-base cs-text mt-0.5">{user.ward}</h2>
               <p className="text-[11px] cs-text-subtle capitalize">
                 Role: {user.role} • {stats.liveRecords} live / {stats.demoRecords} demo
               </p>

@@ -14,6 +14,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { apiFetch, DepartmentItem, WARDS } from '../lib/api';
+import { SkeletonCard } from '../components/MotionPrimitives';
 
 type AdminTab = 'overview' | 'users' | 'departments' | 'categories' | 'sla' | 'ai' | 'kb' | 'logs';
 
@@ -131,7 +132,7 @@ export default function AdminDashboard() {
   const [newUser, setNewUser] = useState({
     name: '',
     email: '',
-    password: 'password123',
+    password: '',
     role: 'officer' as 'citizen' | 'officer' | 'supervisor' | 'admin',
     ward: 'All Wards',
   });
@@ -230,8 +231,14 @@ export default function AdminDashboard() {
   }
   if (!data) {
     return (
-      <div className="cs-surface-muted cs-text-subtle rounded-3xl p-10 text-center border cs-border">
-        Loading Administrator Console…
+      <div className="cs-surface-muted rounded-[28px] p-6 border cs-border space-y-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+          <SkeletonCard lines={1} />
+        </div>
+        <SkeletonCard lines={4} />
       </div>
     );
   }
@@ -247,7 +254,7 @@ export default function AdminDashboard() {
             <p className="text-[10px] font-bold tracking-widest cs-accent uppercase">
               Janamitra Governance
             </p>
-            <h2 className="font-black text-base cs-text mt-0.5">Admin Console</h2>
+            <h2 className="font-display font-extrabold text-base cs-text mt-0.5">Admin Console</h2>
             <p className="text-[11px] cs-text-subtle">RBAC • AI Weights • Audit</p>
           </div>
 
@@ -363,7 +370,7 @@ export default function AdminDashboard() {
           {/* USERS & RBAC ROLES */}
           {tab === 'users' && (
             <div className="cs-card border cs-border rounded-2xl p-4 space-y-4">
-              <div className="grid sm:grid-cols-5 gap-2">
+              <div className="grid sm:grid-cols-6 gap-2">
                 <input
                   placeholder="Full Name"
                   value={newUser.name}
@@ -374,6 +381,13 @@ export default function AdminDashboard() {
                   placeholder="Email"
                   value={newUser.email}
                   onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+                  className="cs-surface-muted border cs-border rounded-xl px-3 py-2 text-xs"
+                />
+                <input
+                  type="password"
+                  placeholder="Temp password (6+ chars)"
+                  value={newUser.password}
+                  onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
                   className="cs-surface-muted border cs-border rounded-xl px-3 py-2 text-xs"
                 />
                 <select
@@ -400,7 +414,10 @@ export default function AdminDashboard() {
                 </select>
                 <button
                   onClick={async () => {
-                    if (!newUser.email || !newUser.name) return;
+                    if (!newUser.email || !newUser.name || newUser.password.length < 6) {
+                      setErr('Name, email, and temporary password (6+ characters) are required.');
+                      return;
+                    }
                     await apiFetch('/api/admin/users', {
                       method: 'POST',
                       body: JSON.stringify(newUser),
@@ -408,7 +425,7 @@ export default function AdminDashboard() {
                     setNewUser({
                       name: '',
                       email: '',
-                      password: 'password123',
+                      password: '',
                       role: 'officer',
                       ward: 'All Wards',
                     });

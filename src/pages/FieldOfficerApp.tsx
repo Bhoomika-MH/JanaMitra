@@ -15,6 +15,7 @@ import {
   ClipboardCheck,
 } from 'lucide-react';
 import MapView from '../components/MapView';
+import { SkeletonCard } from '../components/MotionPrimitives';
 import { apiFetch, AuthUser, NotificationItem, WARDS } from '../lib/api';
 import { useRealtimeTracking } from '../lib/useRealtimeTracking';
 
@@ -346,7 +347,7 @@ export default function FieldOfficerApp({ user }: { user: AuthUser }) {
           <span className="text-[10px] font-black uppercase tracking-widest cs-accent">
             Janamitra Field Officer App
           </span>
-          <h2 className="text-xl font-black cs-text">{user.name}</h2>
+          <h2 className="font-display text-xl font-extrabold cs-text">{user.name}</h2>
           <p className="text-xs cs-text-subtle">
             Jurisdiction: {user.ward} • {tasks.length} task(s)
           </p>
@@ -638,7 +639,10 @@ export default function FieldOfficerApp({ user }: { user: AuthUser }) {
           </div>
 
           {loading ? (
-            <p className="text-center py-8 text-xs cs-text-subtle">Loading field tasks…</p>
+            <div className="grid md:grid-cols-2 gap-3">
+              <SkeletonCard lines={3} />
+              <SkeletonCard lines={3} />
+            </div>
           ) : (
             <div className="grid md:grid-cols-2 gap-3">
               {tasks.map((t) => (

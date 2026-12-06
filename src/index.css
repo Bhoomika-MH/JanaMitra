@@ -1,78 +1,99 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fraunces:opsz,wght@9..144,700;9..144,900&display=swap');
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root,
 :root[data-theme='light'] {
-  --cs-bg: #f4f7fb;
+  --cs-bg: #faf8f4;
   --cs-sidebar: #ffffff;
   --cs-card: #ffffff;
-  --cs-surface-muted: #eef2f7;
-  --cs-surface-subtle: #f8fafc;
-  --cs-border: #dce3ee;
-  --cs-text: #0f172a;
+  --cs-surface-muted: #f2efe8;
+  --cs-surface-subtle: #f7f5f0;
+  --cs-border: #e3ded4;
+  --cs-text: #0f1c2e;
   --cs-text-muted: #475569;
   --cs-text-subtle: #64748b;
-  --cs-primary: #2563eb;
-  --cs-accent: #0284c7;
-  --cs-input-bg: #f8fafc;
-  --cs-header-bg: rgba(255, 255, 255, 0.92);
-  --cs-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
-  --cs-chart-grid: #e2e8f0;
+  --cs-primary: #0f766e;
+  --cs-accent: #0d9488;
+  --cs-teal: #0e7490;
+  --cs-input-bg: #fbfaf7;
+  --cs-header-bg: rgba(250, 248, 244, 0.88);
+  --cs-shadow: 0 12px 32px -12px rgba(15, 28, 46, 0.08);
+  --cs-chart-grid: #e5e1d8;
   --cs-chart-tick: #475569;
   --cs-chart-tooltip-bg: #ffffff;
-  --cs-chart-tooltip-border: #cbd5e1;
+  --cs-chart-tooltip-border: #d6d0c4;
 }
 
 :root[data-theme='dark'] {
-  --cs-bg: #0b1220;
-  --cs-sidebar: #111b2e;
-  --cs-card: #17243a;
-  --cs-surface-muted: #0f172a;
-  --cs-surface-subtle: #111b2e;
-  --cs-border: #24324b;
-  --cs-text: #f1f5f9;
+  --cs-bg: #070b12;
+  --cs-sidebar: #0d131f;
+  --cs-card: #121a29;
+  --cs-surface-muted: #0f1624;
+  --cs-surface-subtle: #0b101b;
+  --cs-border: #1e293b;
+  --cs-text: #f6f4ef;
   --cs-text-muted: #cbd5e1;
   --cs-text-subtle: #94a3b8;
-  --cs-primary: #2563eb;
-  --cs-accent: #06b6d4;
-  --cs-input-bg: #0b1220;
-  --cs-header-bg: rgba(11, 18, 32, 0.92);
-  --cs-shadow: 0 16px 36px -10px rgba(2, 6, 23, 0.65);
+  --cs-primary: #0ea5e9;
+  --cs-accent: #22d3ee;
+  --cs-teal: #14b8a6;
+  --cs-input-bg: #080d17;
+  --cs-header-bg: rgba(7, 11, 18, 0.86);
+  --cs-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72);
   --cs-chart-grid: #1e293b;
   --cs-chart-tick: #94a3b8;
-  --cs-chart-tooltip-bg: #0b1220;
+  --cs-chart-tooltip-bg: #0d131f;
   --cs-chart-tooltip-border: #334155;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--cs-bg);
   color: var(--cs-text);
-  transition: background-color 180ms ease, color 180ms ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 .font-display {
-  font-family: 'Fraunces', serif;
+  font-family: 'Manrope', 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.028em;
+}
+
+.font-wordmark {
+  font-family: 'Sora', 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -0.032em;
+}
+
+.font-editorial {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-tech {
+  font-family: 'Space Grotesk', 'Inter', monospace;
 }
 
 /* Global Design System Surface & Typography Utilities */
 .cs-bg {
   background-color: var(--cs-bg);
   color: var(--cs-text);
-  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
 }
 
 .cs-header {
   background-color: var(--cs-header-bg);
   border-color: var(--cs-border);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 .cs-sidebar {
   background-color: var(--cs-sidebar);
   border-color: var(--cs-border);
-  transition: background-color 180ms ease, border-color 180ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease;
 }
 
 .cs-card {
@@ -80,21 +101,21 @@ body {
   border-color: var(--cs-border);
   color: var(--cs-text);
   box-shadow: var(--cs-shadow);
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, transform 200ms ease;
 }
 
 .cs-surface-muted {
   background-color: var(--cs-surface-muted);
   border-color: var(--cs-border);
   color: var(--cs-text);
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
 
 .cs-surface-subtle {
   background-color: var(--cs-surface-subtle);
   border-color: var(--cs-border);
   color: var(--cs-text);
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
 }
 
 .cs-border {
@@ -132,7 +153,7 @@ body {
   background-color: var(--cs-surface-subtle);
   border-color: var(--cs-border);
   color: var(--cs-text-muted);
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 150ms ease;
 }
 
 .cs-btn-secondary:hover {
@@ -144,11 +165,34 @@ body {
   background-color: var(--cs-surface-muted);
 }
 
+/* Subtle architectural grid background for telemetry & hero overlays */
+.jm-city-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
 .cs-input:focus-visible,
 button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #2563eb;
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cs-accent);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 ::-webkit-scrollbar {
